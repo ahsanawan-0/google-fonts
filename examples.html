@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Font Weight Detection Examples</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin-bottom: 2rem;
+            font-size: 28px;
+        }
+
+        h2 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 20px;
+            color: #0066cc;
+        }
+
+        .example {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .example h3 {
+            margin-bottom: 1rem;
+            font-size: 16px;
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 1rem;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            margin: 1rem 0;
+            line-height: 1.4;
+        }
+
+        .demo-section {
+            background: #f9f9f9;
+            border-left: 3px solid #0066cc;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        button {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            margin: 8px 8px 8px 0;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background: #0052a3;
+        }
+
+        .result {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-top: 1rem;
+            min-height: 40px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result pre {
+            margin: 0;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .status {
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-top: 8px;
+            font-size: 13px;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status.loading {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .weight-list {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .weight-badge {
+            background: #e7f0ff;
+            color: #0066cc;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Font Weight Detection - Code Examples</h1>
+
+        <!-- EXAMPLE 1 -->
+        <div class="example">
+            <h3>Example 1: Get Available Weights for a Font</h3>
+            <p>Fetch all available weights from Google Fonts API</p>
+            
+            <div class="code-block">
+// Using async/await
+const result = await getGoogleFontWeights('Poppins');
+console.log(result.weights); // ['100', '200', '300', '400', ...]
+console.log(result.hasItalic); // true/false
+            </div>
+
+            <div class="demo-section">
+                <input type="text" id="fontName1" placeholder="Enter font name (e.g., Poppins)" value="Poppins" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; width: 300px;">
+                <button onclick="example1()">Get Weights</button>
+                <div id="result1" class="result"></div>
+            </div>
+        </div>
+
+        <!-- EXAMPLE 2 -->
+        <div class="example">
+            <h3>Example 2: Check If Font Has Specific Weight</h3>
+            <p>Check if a font has bold (700) or medium (500)</p>
+            
+            <div class="code-block">
+const fontManager = new FontManager();
+const hasBold = await fontManager.hasWeight('Roboto', '700');
+console.log(hasBold); // true
+            </div>
+
+            <div class="demo-section">
+                <input type="text" id="fontName2" placeholder="Font name" value="Poppins" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; width: 200px;">
+                <input type="text" id="weight2" placeholder="Weight" value="700" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; width: 100px;">
+                <button onclick="example2()">Check Weight</button>
+                <div id="result2" class="result"></div>
+            </div>
+        </div>
+
+        <!-- EXAMPLE 3 -->
+        <div class="example">
+            <h3>Example 3: Load Font and Apply to Element</h3>
+            <p>Load a font and apply it to an HTML element</p>
+            
+            <div class="code-block">
+// Load font
+await fontManager.loadFont('Playfair Display', ['400', '700']);
+
+// Apply to element
+const heading = document.querySelector('h1');
+applyFont(heading, 'Playfair Display', '700');
+            </div>
+
+            <div class="demo-section">
+                <button onclick="example3()">Load Playfair Display</button>
+                <p id="testElement" style="margin-top: 1rem; font-size: 24px;">This text will change to Playfair Display Bold</p>
+                <div id="result3" class="result"></div>
+            </div>
+        </div>
+
+        <!-- EXAMPLE 4 -->
+        <div class="example">
+            <h3>Example 4: Build Google Fonts URL</h3>
+            <p>Generate the @import URL for specific weights</p>
+            
+            <div class="code-block">
+const url = buildGoogleFontUrl('Open Sans', ['400', '700', '900']);
+// Returns: https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700;900
+            </div>
+
+            <div class="demo-section">
+                <input type="text" id="fontName4" placeholder="Font name" value="Roboto" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; width: 200px;">
+                <button onclick="example4()">Generate URL</button>
+                <div id="result4" class="result"></div>
+            </div>
+        </div>
+
+        <!-- EXAMPLE 5 -->
+        <div class="example">
+            <h3>Example 5: Filter Fonts by Required Weights</h3>
+            <p>Find only fonts that have specific weights (e.g., 400, 500, 700)</p>
+            
+            <div class="code-block">
+const allFonts = await fontManager.getAllFonts(50);
+const filtered = fontManager.filterByWeights(allFonts, ['400', '500', '700']);
+// Returns only fonts that have ALL three weights
+            </div>
+
+            <div class="demo-section">
+                <button onclick="example5()">Find Fonts with 400, 500, 700</button>
+                <div id="result5" class="result"></div>
+            </div>
+        </div>
+
+        <!-- EXAMPLE 6 -->
+        <div class="example">
+            <h3>Example 6: Search Fonts by Name</h3>
+            <p>Search through available fonts</p>
+            
+            <div class="code-block">
+const allFonts = await fontManager.getAllFonts(100);
+const results = fontManager.search(allFonts, 'sans');
+// Returns fonts with 'sans' in their name
+            </div>
+
+            <div class="demo-section">
+                <input type="text" id="fontSearch" placeholder="Search (e.g., 'sans', 'serif')" value="display" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; width: 300px;">
+                <button onclick="example6()">Search Fonts</button>
+                <div id="result6" class="result"></div>
+            </div>
+        </div>
+
+        <!-- EXAMPLE 7 -->
+        <div class="example">
+            <h3>Example 7: Get Multiple Font Weights at Once</h3>
+            <p>Batch operation to get weights for multiple fonts</p>
+            
+            <div class="code-block">
+const fontManager = new FontManager();
+const fonts = ['Poppins', 'Roboto', 'Playfair Display'];
+
+for (const name of fonts) {
+    const data = await fontManager.getWeights(name);
+    console.log(`${name}: ${data.weights.join(', ')}`);
+}
+            </div>
+
+            <div class="demo-section">
+                <button onclick="example7()">Get Weights for Multiple Fonts</button>
+                <div id="result7" class="result"></div>
+            </div>
+        </div>
+
+        <!-- EXAMPLE 8 -->
+        <div class="example">
+            <h3>Example 8: Weight Name Mapping</h3>
+            <p>Convert weight numbers to human-readable names</p>
+            
+            <div class="code-block">
+console.log(getWeightName(100)); // 'Thin'
+console.log(getWeightName(400)); // 'Regular'
+console.log(getWeightName(700)); // 'Bold'
+console.log(getWeightName(900)); // 'Black'
+            </div>
+
+            <div class="demo-section">
+                <button onclick="example8()">Show All Weight Names</button>
+                <div id="result8" class="result"></div>
+            </div>
+        </div>
+
+        <!-- EXAMPLE 9 -->
+        <div class="example">
+            <h3>Example 9: Extract Weights from Font Object</h3>
+            <p>Get weights from a font object</p>
+            
+            <div class="code-block">
+const allFonts = await fontManager.getAllFonts(50);
+const poppins = allFonts.find(f => f.family === 'Poppins');
+const weights = extractWeights(poppins);
+console.log(weights); // ['100', '200', '300', ...]
+            </div>
+
+            <div class="demo-section">
+                <input type="text" id="fontName9" placeholder="Font name" value="Roboto" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; width: 200px;">
+                <button onclick="example9()">Extract Weights</button>
+                <div id="result9" class="result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include the font manager library -->
+    <script src="font-weight-detector-vanilla.js"></script>
+
+    <script>
+        const fontManager = new FontManager();
+
+        function showResult(elementId, content, isError = false) {
+            const resultDiv = document.getElementById(elementId);
+            if (typeof content === 'object') {
+                resultDiv.innerHTML = `<pre>${JSON.stringify(content, null, 2)}</pre>`;
+            } else {
+                resultDiv.innerHTML = `<pre>${content}</pre>`;
+            }
+            resultDiv.classList.add('show');
+        }
+
+        function showLoading(elementId) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.innerHTML = '<div class="status loading">Loading...</div>';
+            resultDiv.classList.add('show');
+        }
+
+        // Example 1
+        async function example1() {
+            const fontName = document.getElementById('fontName1').value || 'Poppins';
+            showLoading('result1');
+            const result = await getGoogleFontWeights(fontName);
+            showResult('result1', result);
+        }
+
+        // Example 2
+        async function example2() {
+            const fontName = document.getElementById('fontName2').value || 'Poppins';
+            const weight = document.getElementById('weight2').value || '700';
+            showLoading('result2');
+            const hasWeight = await fontManager.hasWeight(fontName, weight);
+            const result = `Font: ${fontName}\nWeight: ${weight}\nAvailable: ${hasWeight ? 'YES ✓' : 'NO ✗'}`;
+            showResult('result2', result);
+        }
+
+        // Example 3
+        async function example3() {
+            showLoading('result3');
+            await fontManager.loadFont('Playfair Display', ['400', '700']);
+            applyFont(document.getElementById('testElement'), 'Playfair Display', '700');
+            showResult('result3', 'Font loaded and applied! Check the paragraph above.');
+        }
+
+        // Example 4
+        function example4() {
+            const fontName = document.getElementById('fontName4').value || 'Roboto';
+            const url = buildGoogleFontUrl(fontName, ['400', '700', '900']);
+            const cssCode = `@import url('${url}');\n\nbody {\n  font-family: '${fontName}';\n}`;
+            showResult('result4', cssCode);
+        }
+
+        // Example 5
+        async function example5() {
+            showLoading('result5');
+            const allFonts = await fontManager.getAllFonts(50);
+            const filtered = fontManager.filterByWeights(allFonts, ['400', '500', '700']);
+            const fontNames = filtered.map(f => f.family).join('\n');
+            showResult('result5', `Found ${filtered.length} fonts:\n\n${fontNames}`);
+        }
+
+        // Example 6
+        async function example6() {
+            const query = document.getElementById('fontSearch').value || 'display';
+            showLoading('result6');
+            const allFonts = await fontManager.getAllFonts(100);
+            const results = fontManager.search(allFonts, query);
+            const fontNames = results.map(f => f.family).join('\n');
+            showResult('result6', `Found ${results.length} fonts matching "${query}":\n\n${fontNames}`);
+        }
+
+        // Example 7
+        async function example7() {
+            showLoading('result7');
+            const fonts = ['Poppins', 'Roboto', 'Playfair Display'];
+            let output = '';
+            for (const name of fonts) {
+                const data = await fontManager.getWeights(name);
+                output += `${name}: ${data.weights.join(', ')}\n`;
+            }
+            showResult('result7', output);
+        }
+
+        // Example 8
+        function example8() {
+            let output = 'Weight mappings:\n\n';
+            Object.entries(WEIGHT_NAMES).forEach(([weight, name]) => {
+                output += `${weight.padStart(3)} → ${name}\n`;
+            });
+            showResult('result8', output);
+        }
+
+        // Example 9
+        async function example9() {
+            const fontName = document.getElementById('fontName9').value || 'Roboto';
+            showLoading('result9');
+            const allFonts = await fontManager.getAllFonts(50);
+            const font = allFonts.find(f => f.family === fontName);
+            if (font) {
+                const weights = extractWeights(font);
+                showResult('result9', `Font: ${fontName}\nWeights: ${weights.join(', ')}`);
+            } else {
+                showResult('result9', `Font "${fontName}" not found in top 50.`);
+            }
+        }
+    </script>
+</body>
+</html>
